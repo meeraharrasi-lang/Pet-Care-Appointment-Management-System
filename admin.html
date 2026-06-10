@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f1a;
+color:white;
+}
+nav{
+background:#6d28d9;
+padding:15px;
+text-align:center;
+}
+nav a{
+color:white;
+text-decoration:none;
+margin:20px;
+font-size:18px;
+font-weight:bold;
+}
+.container{
+width:1100px;
+margin:50px auto;
+background:#1a1a2e;
+padding:30px;
+border-radius:20px;
+}
+h1{
+text-align:center;
+color:#a78bfa;
+}
+.total{
+text-align:center;
+font-size:20px;
+margin-bottom:20px;
+color:#d8b4fe;
+}
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+th,td{
+border:1px solid #8b5cf6;
+padding:10px;
+text-align:center;
+}
+input{
+padding:5px;
+border-radius:5px;
+border:none;
+}
+button{
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+.update-btn{
+background:#22c55e;
+color:white;
+}
+.delete-btn{
+background:#ef4444;
+color:white;
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="admin.html">Admin Dashboard</a>
+<a href="change-password.html">Change Password</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+<div class="container">
+<h1>Admin Dashboard</h1>
+<div class="total" id="totalBookings"></div>
+<table id="bookingTable">
+<tr>
+<th>Pet Name</th>
+<th>Phone</th>
+<th>Service</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>New Date</th>
+<th>New Time</th>
+<th>Approve</th>
+<th>Reject</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+</table>
+</div>
+<script>
+
+let role = localStorage.getItem("role");
+
+if(role !== "admin"){
+
+alert("Access Denied");
+
+window.location.href = "home.html";
+
+}
+
+function logout(){
+
+localStorage.removeItem("role");
+
+window.location.href = "login.html";
+
+}
+
+let bookings =
+
+JSON.parse(localStorage.getItem("bookings")) || [];
+
+let table =
+
+document.getElementById("bookingTable");
+
+function loadBookings(){
+
+document.getElementById("totalBookings").innerHTML =
+
+"Total Bookings: " + bookings.length;
+
+table.innerHTML = `
+<tr>
+<th>Pet Name</th>
+<th>Phone</th>
+<th>Service</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>New Date</th>
+<th>New Time</th>
+<th>Approve</th>
+<th>Reject</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+
+`;
+
+bookings.forEach((booking,index)=>{
+
+let row = table.insertRow();
+
+row.insertCell(0).innerHTML =
+
+booking.petName;
+
+row.insertCell(1).innerHTML =
+
+booking.ownerPhone;
+
+row.insertCell(2).innerHTML =
+
+booking.service;
+
+row.insertCell(3).innerHTML =
+
+booking.date;
+
+row.insertCell(4).innerHTML =
+
+booking.time;
+
+row.insertCell(5).innerHTML =
+
+booking.status || "Pending";
+
+row.insertCell(6).innerHTML =
+
+`<input type="date" id="date${index}">`;
+
+row.insertCell(7).innerHTML =
+
+`<input type="time" id="time${index}">`;
+
+row.insertCell(8).innerHTML =
+
+`<button onclick="approveBooking(${index})">
+
+Approve
+</button>`;
+
+row.insertCell(9).innerHTML =
+
+`<button onclick="rejectBooking(${index})">
+
+Reject
+</button>`;
+
+row.insertCell(10).innerHTML =
+
+`<button class="update-btn"
+
+onclick="updateBooking(${index})">
+
+Update
+</button>`;
+
+row.insertCell(11).innerHTML =
+
+`<button class="delete-btn"
+
+onclick="deleteBooking(${index})">
+
+❌
+</button>`;
+
+});
+
+}
+
+function approveBooking(index){
+
+bookings[index].status = "Approved";
+
+localStorage.setItem(
+
+"bookings",
+
+JSON.stringify(bookings)
+
+);
+
+loadBookings();
+
+}
+
+function rejectBooking(index){
+
+bookings[index].status = "Rejected";
+
+localStorage.setItem(
+
+"bookings",
+
+JSON.stringify(bookings)
+
+);
+
+loadBookings();
+
+}
+
+function updateBooking(index){
+
+let newDate =
+
+document.getElementById(
+
+"date" + index
+
+).value;
+
+let newTime =
+
+document.getElementById(
+
+"time" + index
+
+).value;
+
+if(newDate !== ""){
+
+bookings[index].date =
+
+newDate;
+
+}
+
+if(newTime !== ""){
+
+bookings[index].time =
+
+newTime;
+
+}
+
+bookings[index].status =
+
+"Rescheduled";
+
+localStorage.setItem(
+
+"bookings",
+
+JSON.stringify(bookings)
+
+);
+
+alert("Booking Updated Successfully");
+
+loadBookings();
+
+}
+
+function deleteBooking(index){
+
+bookings.splice(index,1);
+
+localStorage.setItem(
+
+"bookings",
+
+JSON.stringify(bookings)
+
+);
+
+loadBookings();
+
+}
+
+loadBookings();
+</script> 
+</body>
+</html>
+ 

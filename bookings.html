@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings</title>
+<style>
+
+body{
+
+margin:0;
+
+font-family:Arial;
+
+background:#0f0f1a;
+
+color:white;
+
+}
+
+nav{
+
+background:#6d28d9;
+
+padding:15px;
+
+text-align:center;
+
+}
+
+nav a{
+
+
+color:white;
+
+text-decoration:none;
+
+margin:20px;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+.container{
+
+width:700px;
+
+margin:50px auto;
+
+background:#1a1a2e;
+
+padding:30px;
+
+border-radius:20px;
+
+}
+
+h1{
+
+text-align:center;
+
+color:#a78bfa;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+th,td{
+
+border:1px solid #8b5cf6;
+
+padding:12px;
+
+text-align:center;
+
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="home.html">Home</a>
+<a href="booking.html">Booking</a>
+<a href="bookings.html">My Bookings</a>
+<a href="change-password.html">Change Password</a>
+<a href="admin.html" id="adminLink">Admin</a>
+<a href="contact.html">Contact</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+<div class="container">
+<h1>My Bookings</h1>
+<table id="bookingTable">
+<tr>
+<th>Pet Name</th>
+<th>Service</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+</tr>
+</table>
+</div>
+<script>
+
+let role = localStorage.getItem("role");
+
+if(role !== "admin"){
+
+document.getElementById("adminLink").style.display = "none";
+
+}
+
+function logout(){
+
+localStorage.removeItem("role");
+
+window.location.href = "login.html";
+
+}
+
+let currentUser =
+
+localStorage.getItem("currentUser");
+
+let bookings =
+
+JSON.parse(localStorage.getItem("bookings")) || [];
+
+let userBookings =
+
+bookings.filter(
+
+booking => booking.user === currentUser
+
+);
+
+let table =
+
+document.getElementById("bookingTable");
+
+userBookings.forEach(function(booking){
+
+let row = table.insertRow();
+
+let cell1 = row.insertCell(0);
+
+let cell2 = row.insertCell(1);
+
+let cell3 = row.insertCell(2);
+
+let cell4 = row.insertCell(3);
+
+let cell5 = row.insertCell(4);
+
+cell1.innerHTML = booking.petName;
+
+cell2.innerHTML = booking.service;
+
+cell3.innerHTML = booking.date;
+
+cell4.innerHTML = booking.time;
+
+cell5.innerHTML = booking.status || "Pending";
+ 
+
+});
+</script>
+ </body>
+</html>
+ 

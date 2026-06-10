@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+<style>
+
+body{
+
+margin:0;
+
+font-family:Arial;
+
+background:#0f0f1a;
+
+color:white;
+
+}
+
+nav{
+
+background:#6d28d9;
+
+padding:15px;
+
+text-align:center;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+margin:20px;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+nav a:hover{
+
+color:#d8b4fe;
+
+}
+
+.container{
+
+width:500px;
+
+background:#1a1a2e;
+
+margin:60px auto;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 0 20px rgba(139,92,246,0.5);
+
+}
+
+h1{
+
+color:#a78bfa;
+
+}
+
+p{
+
+font-size:18px;
+
+color:#ddd;
+
+margin:15px 0;
+
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="home.html">Home</a>
+<a href="booking.html">Booking</a>
+<a href="bookings.html">My Bookings</a>
+<a href="admin.html" id="adminLink">Admin</a>
+<a href="contact.html">Contact</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+<div class="container">
+<h1>Contact Us</h1>
+<p>📍 Muscat, Oman</p>
+<p>📞 +968 91234567</p>
+<p>📧 petcare@gmail.com</p>
+<p>Thank you for using our Pet Care Appointment System.</p>
+</div>
+<script>
+
+let role = localStorage.getItem("role");
+
+if(role !== "admin"){
+
+document.getElementById("adminLink").style.display = "none";
+
+}
+
+function logout(){
+
+localStorage.removeItem("role");
+
+window.location.href = "login.html";
+
+}
+</script>
+</body>
+</html>
+ 

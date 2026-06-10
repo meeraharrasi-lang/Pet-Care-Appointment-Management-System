@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Pet Care</title>
+<style>
+body{
+margin:0;
+padding:0;
+font-family:Arial;
+background:linear-gradient(to right,#0f0f1a,#6d28d9);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+.login-box{
+background:#1a1a2e;
+padding:40px;
+border-radius:20px;
+width:350px;
+text-align:center;
+box-shadow:0 0 20px rgba(139,92,246,0.5);
+}
+h1{
+color:#a78bfa;
+margin-bottom:30px;
+}
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+font-size:16px;
+background:#2a2a40;
+color:white;
+box-sizing:border-box;
+}
+button{
+width:100%;
+padding:12px;
+background:#8b5cf6;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+}
+button:hover{
+background:#6d28d9;
+}
+.register-link{
+margin-top:20px;
+}
+.register-link a{
+color:#a78bfa;
+text-decoration:none;
+font-weight:bold;
+}
+.register-link a:hover{
+text-decoration:underline;
+}
+</style>
+</head>
+<body>
+<div class="login-box">
+<h1>Pet Care Login</h1>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">
+Login
+</button>
+<div class="register-link">
+<p>Don't have an account?</p>
+<a href="register.html">Create New Account</a>
+<br><br>
+<a href="forgot-password.html">
+Forgot Password?
+</a>
+</div>
+</div>
+<script>
+function login(){
+let username =
+document.getElementById("username").value;
+let password =
+document.getElementById("password").value;
+let adminPassword =
+localStorage.getItem("adminPassword") || "1234";
+if(username === "admin" && password === adminPassword){
+localStorage.setItem("role","admin");
+localStorage.setItem(
+"currentUser",
+"admin"
+);
+window.location.href = "admin.html";
+return;
+}
+let users =
+JSON.parse(localStorage.getItem("users")) || [];
+let foundUser =
+users.find(user =>
+user.username === username &&
+user.password === password
+);
+if(foundUser){
+localStorage.setItem("role","user");
+localStorage.setItem(
+"currentUser",
+username
+);
+window.location.href = "home.html";
+}
+else{
+alert("Wrong Username or Password");
+}
+}
+</script>
+</body>
+</html

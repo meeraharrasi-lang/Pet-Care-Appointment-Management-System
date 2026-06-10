@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Page</title>
+<style>
+
+body{
+
+margin:0;
+
+font-family:Arial;
+
+background:#0f0f1a;
+
+color:white;
+
+}
+
+nav{
+
+background:#6d28d9;
+
+padding:15px;
+
+text-align:center;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+margin:20px;
+
+font-size:18px;
+
+font-weight:bold;
+
+}
+
+nav a:hover{
+
+color:#d8b4fe;
+
+}
+
+.container{
+
+width:400px;
+
+background:#1a1a2e;
+
+margin:50px auto;
+
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 0 20px rgba(139,92,246,0.5);
+
+}
+
+h1{
+
+text-align:center;
+
+color:#a78bfa;
+
+}
+
+input, select{
+
+width:100%;
+
+padding:12px;
+
+margin:10px 0;
+
+border-radius:10px;
+
+border:none;
+
+font-size:16px;
+
+background:#2a2a40;
+
+color:white;
+
+box-sizing:border-box;
+
+}
+
+button{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+background:#8b5cf6;
+
+color:white;
+
+font-size:16px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin-top:10px;
+
+}
+
+button:hover{
+
+background:#6d28d9;
+
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="home.html">Home</a>
+<a href="booking.html">Booking</a>
+<a href="bookings.html">My Bookings</a>
+<a href="change-password.html">Change Password</a>
+<a href="admin.html" id="adminLink">Admin</a>
+<a href="contact.html">Contact</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+<div class="container">
+<h1>Book Appointment</h1>
+<input type="text" id="petName" placeholder="Pet Name">
+<select id="petType">
+<option>Pet Type</option>
+<option>Cat</option>
+<option>Dog</option>
+<option>Bird</option>
+</select>
+<input type="number" id="petAge" placeholder="Pet Age">
+<input type="text" id="ownerPhone" placeholder="Owner Phone Number">
+<input type="date" id="date">
+<input type="time" id="time">
+<select id="service">
+<option>Select Service</option>
+<option>Check-up</option>
+<option>Vaccination</option>
+<option>Grooming</option>
+</select>
+<button onclick="submitBooking()">
+
+Submit Booking
+</button>
+</div>
+<script>
+
+let role = localStorage.getItem("role");
+
+if(role !== "admin"){
+
+document.getElementById("adminLink").style.display = "none";
+
+}
+
+function logout(){
+
+localStorage.removeItem("role");
+
+window.location.href = "login.html";
+
+}
+
+function submitBooking(){
+
+let selectedDate =
+
+document.getElementById("date").value;
+
+let today = new Date();
+
+today.setHours(0,0,0,0);
+
+let bookingDate = new Date(selectedDate);
+
+if(bookingDate < today){
+
+alert("You cannot book an appointment in a past date.");
+
+return;
+
+}
+
+let booking = {
+
+user: localStorage.getItem("currentUser"),
+
+petName: document.getElementById("petName").value,
+
+petType: document.getElementById("petType").value,
+
+petAge: document.getElementById("petAge").value,
+
+ownerPhone: document.getElementById("ownerPhone").value,
+
+date: document.getElementById("date").value,
+
+time: document.getElementById("time").value,
+
+service: document.getElementById("service").value,
+
+status: "Pending"
+
+};
+ 
+
+let bookings =
+
+JSON.parse(localStorage.getItem("bookings")) || [];
+
+bookings.push(booking);
+
+localStorage.setItem(
+
+"bookings",
+
+JSON.stringify(bookings)
+
+);
+
+alert("Appointment Booked Successfully!");
+
+}
+</script>
+</body>
+</html>
+ 

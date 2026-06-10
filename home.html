@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Care Home</title>
+<style>
+
+body{
+
+    margin:0;
+
+    font-family:Arial;
+
+    background:#0f0f1a;
+
+    color:white;
+
+}
+
+nav{
+
+    background:#6d28d9;
+
+    padding:15px;
+
+    text-align:center;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    margin:20px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+nav a:hover{
+
+    color:#d8b4fe;
+
+}
+
+.hero{
+
+    text-align:center;
+
+    padding:100px 20px;
+
+}
+
+.hero h1{
+
+    font-size:50px;
+
+    color:#a78bfa;
+
+}
+
+.hero p{
+
+    font-size:20px;
+
+    color:#ddd;
+
+}
+
+button{
+
+    padding:15px 30px;
+
+    border:none;
+
+    background:#8b5cf6;
+
+    color:white;
+
+    font-size:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    margin-top:20px;
+
+}
+
+button:hover{
+
+    background:#6d28d9;
+
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="home.html">Home</a>
+<a href="booking.html">Booking</a>
+<a href="bookings.html">My Bookings</a>
+<a href="change-password.html">Change Password</a>
+<a href="admin.html" id="adminLink">Admin</a>
+<a href="contact.html">Contact</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+<div class="hero">
+<h1>Pet Care Appointment System</h1>
+<p>Book your pet appointment easily and quickly.</p>
+<button onclick="window.location.href='booking.html'">
+
+Book Appointment
+</button>
+</div>
+<script>
+
+let role = localStorage.getItem("role");
+
+if(role !== "admin"){
+
+document.getElementById("adminLink").style.display = "none";
+
+}
+
+function logout(){
+
+localStorage.removeItem("role");
+
+window.location.href = "login.html";
+
+}
+</script>
+</body>
+</html>
+ 
